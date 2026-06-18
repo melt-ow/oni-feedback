@@ -8,11 +8,13 @@
   :root{
     --ink:#1d1d22; --sub:#5b5b66; --faint:#9a9aa6;
     --oni:#e0263a; --line:#d8d8e0; --circle:#ececed; --arrow:#8a8a94;
+    --tint:#fdeef0;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
     font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',-apple-system,BlinkMacSystemFont,sans-serif;
-    background:#3a3a40;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px;
+    background:#3a3a40;display:flex;flex-direction:column;align-items:center;gap:26px;
+    min-height:100vh;padding:26px 20px;
   }
   .slide{
     width:1200px;height:675px;flex:none;background:#fff;position:relative;
@@ -20,45 +22,79 @@
     box-shadow:0 20px 60px rgba(0,0,0,.4);
   }
   /* title bar */
-  .titlebar{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;position:relative;margin-bottom:30px}
+  .titlebar{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;position:relative;margin-bottom:26px}
   .titlebar::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--line)}
   .titlebar .accent{position:absolute;left:0;bottom:0;width:300px;height:3px;background:var(--oni);z-index:1}
-  .title{font-size:31px;font-weight:900;color:var(--ink);letter-spacing:.01em}
+  .title{font-size:30px;font-weight:900;color:var(--ink);letter-spacing:.01em}
   .title em{font-style:normal;color:var(--oni)}
   .brand{display:flex;align-items:center;gap:14px;font-weight:900;font-size:17px;color:var(--ink);white-space:nowrap}
   .brand .b1{display:inline-flex;align-items:center;gap:7px}
   .brand .knot{width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--oni) 0 40%,#1d1d22 0 100%)}
 
-  .lead{font-size:23px;font-weight:800;color:var(--oni);margin-bottom:22px}
+  .lead{font-size:22px;font-weight:800;color:var(--oni);margin-bottom:18px}
 
-  .body{flex:1;display:grid;grid-template-columns:1fr 540px;gap:20px;min-height:0}
+  .body{flex:1;display:grid;grid-template-columns:1fr 500px;gap:20px;min-height:0}
 
   /* left list */
-  .list{display:flex;flex-direction:column;gap:16px}
+  .list{display:flex;flex-direction:column;gap:14px}
   .item{display:flex;gap:14px}
-  .num{font-size:22px;font-weight:900;color:var(--oni);line-height:1.2;flex:none;width:26px}
-  .item h3{font-size:20px;font-weight:800;color:var(--ink);margin-bottom:5px}
+  .num{font-size:21px;font-weight:900;color:var(--oni);line-height:1.2;flex:none;width:24px}
+  .item h3{font-size:19px;font-weight:800;color:var(--ink);margin-bottom:4px}
   .item ul{list-style:none}
-  .item li{font-size:14px;color:var(--sub);line-height:1.7;padding-left:16px;position:relative}
+  .item li{font-size:13.5px;color:var(--sub);line-height:1.65;padding-left:16px;position:relative}
   .item li::before{content:"–";position:absolute;left:0;color:var(--faint)}
 
   /* right diagram */
   .diagram{display:flex;align-items:center;justify-content:center}
   svg{width:100%;height:auto}
 
-  /* bottom summary */
-  .foot{margin-top:18px;display:flex;flex-direction:column;gap:9px}
-  .foot p{font-size:17px;color:var(--ink);font-weight:600}
-  .foot b{font-weight:900}
-  .foot .o{color:var(--oni)}
+  /* economics band */
+  .money{
+    margin-top:14px;background:var(--tint);border:1px solid #f3c9cf;border-radius:12px;
+    padding:16px 22px;display:flex;align-items:center;gap:18px;
+  }
+  .money .ic{font-size:30px;line-height:1;flex:none}
+  .money .tx{font-size:17px;color:var(--ink);font-weight:700;line-height:1.55}
+  .money .tx b{color:var(--oni);font-weight:900;font-size:19px}
 
   .pager{position:absolute;right:24px;bottom:14px;font-size:11px;color:var(--faint);display:flex;align-items:center;gap:8px}
   .pager i{width:8px;height:8px;border-radius:50%;background:var(--oni);display:inline-block}
+
+  /* ===== slide 2 ===== */
+  .vs{flex:1;display:grid;grid-template-columns:1fr 1.25fr;gap:20px;min-height:0;margin-bottom:16px}
+  .pane{border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}
+  .pane.no{background:#f4f4f6;border:1px solid var(--line)}
+  .pane.yes{background:var(--tint);border:1.5px solid var(--oni)}
+  .pane .cap{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:900;letter-spacing:.04em;margin-bottom:6px}
+  .pane.no .cap{color:var(--faint)}
+  .pane.yes .cap{color:var(--oni)}
+  .pane .mark{font-size:18px;font-weight:900}
+  .pane h3{font-size:19px;font-weight:900;color:var(--ink);margin-bottom:14px;line-height:1.4}
+  .pane.no h3{color:#7c7c86}
+  .pane ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .pane li{font-size:14.5px;line-height:1.55;padding-left:20px;position:relative}
+  .pane.no li{color:#83838d}
+  .pane.no li::before{content:"×";position:absolute;left:0;color:#b6b6bf;font-weight:900}
+  .pane.yes li{color:var(--ink);font-weight:600}
+  .pane.yes li::before{content:"なぜ";position:absolute;left:-2px;top:0;color:var(--oni);font-weight:900;font-size:11px;background:#fff;border:1px solid #f3c9cf;border-radius:4px;padding:1px 3px;line-height:1.2}
+  .pane.yes li{padding-left:42px}
+  .pane.no .sub{margin-top:auto;font-size:12.5px;color:#9a9aa6;padding-top:12px}
+
+  /* slide2 conclusion band */
+  .concl{
+    background:var(--ink);border-radius:12px;padding:18px 26px;display:flex;align-items:center;
+    gap:16px;justify-content:center;flex-wrap:wrap;
+  }
+  .concl .seg{font-size:18px;font-weight:800;color:#fff}
+  .concl .seg em{font-style:normal;color:#ffb3bb}
+  .concl .ar{color:var(--oni);font-size:22px;font-weight:900}
+  .concl .goal{font-size:20px;font-weight:900;color:#fff;background:var(--oni);border-radius:8px;padding:8px 18px}
 </style>
 </head>
 <body>
-<div class="slide">
 
+<!-- ============ SLIDE 1 ============ -->
+<div class="slide">
   <div class="titlebar">
     <div class="accent"></div>
     <div class="title"><em>本物の案件</em>で稼ぎながら、ディレクターまで<em>育つ</em>サイクル</div>
@@ -68,7 +104,6 @@
   <div class="lead">「やって → プロに添削されて → どんどん伸びる」を回し続ける</div>
 
   <div class="body">
-
     <div class="list">
       <div class="item">
         <div class="num">1</div>
@@ -103,47 +138,80 @@
     </div>
 
     <div class="diagram">
-      <svg viewBox="0 0 540 430" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="#8a8a94"/>
           </marker>
         </defs>
-
-        <!-- arrows (drawn first, under circles) -->
-        <!-- 1 top → 2 bottom-right -->
-        <path d="M 345 158 Q 445 220 442 268" fill="none" stroke="#8a8a94" stroke-width="2" marker-end="url(#ah)"/>
-        <!-- 2 bottom-right → 3 bottom-left -->
-        <path d="M 320 360 L 222 360" fill="none" stroke="#8a8a94" stroke-width="2" marker-end="url(#ah)"/>
-        <!-- 3 bottom-left → 1 top -->
-        <path d="M 98 268 Q 95 220 195 158" fill="none" stroke="#8a8a94" stroke-width="2" marker-end="url(#ah)"/>
-
-        <!-- node 1 : top -->
-        <circle cx="270" cy="100" r="74" fill="#ececed"/>
-        <text x="270" y="86" text-anchor="middle" font-size="15" font-weight="900" fill="#e0263a">STEP 1</text>
-        <text x="270" y="114" text-anchor="middle" font-size="22" font-weight="800" fill="#1d1d22">案件</text>
-
-        <!-- node 2 : bottom-right -->
-        <circle cx="408" cy="330" r="74" fill="#ececed"/>
-        <text x="408" y="316" text-anchor="middle" font-size="15" font-weight="900" fill="#e0263a">STEP 2</text>
-        <text x="408" y="344" text-anchor="middle" font-size="22" font-weight="800" fill="#1d1d22">鬼FB</text>
-
-        <!-- node 3 : bottom-left -->
-        <circle cx="132" cy="330" r="74" fill="#ececed"/>
-        <text x="132" y="316" text-anchor="middle" font-size="15" font-weight="900" fill="#e0263a">STEP 3</text>
-        <text x="132" y="344" text-anchor="middle" font-size="22" font-weight="800" fill="#1d1d22">成長</text>
+        <path d="M 320 148 Q 412 205 410 252" fill="none" stroke="#8a8a94" stroke-width="2" marker-end="url(#ah)"/>
+        <path d="M 298 335 L 202 335" fill="none" stroke="#8a8a94" stroke-width="2" marker-end="url(#ah)"/>
+        <path d="M 90 252 Q 88 205 180 148" fill="none" stroke="#8a8a94" stroke-width="2" marker-end="url(#ah)"/>
+        <circle cx="250" cy="95" r="70" fill="#ececed"/>
+        <text x="250" y="82" text-anchor="middle" font-size="14" font-weight="900" fill="#e0263a">STEP 1</text>
+        <text x="250" y="109" text-anchor="middle" font-size="21" font-weight="800" fill="#1d1d22">案件</text>
+        <circle cx="378" cy="305" r="70" fill="#ececed"/>
+        <text x="378" y="292" text-anchor="middle" font-size="14" font-weight="900" fill="#e0263a">STEP 2</text>
+        <text x="378" y="319" text-anchor="middle" font-size="21" font-weight="800" fill="#1d1d22">鬼FB</text>
+        <circle cx="122" cy="305" r="70" fill="#ececed"/>
+        <text x="122" y="292" text-anchor="middle" font-size="14" font-weight="900" fill="#e0263a">STEP 3</text>
+        <text x="122" y="319" text-anchor="middle" font-size="21" font-weight="800" fill="#1d1d22">成長</text>
       </svg>
     </div>
-
   </div>
 
-  <div class="foot">
-    <p>1「案件」と3「成長」で、<b>本物の現場経験</b>が積める</p>
-    <p>2「鬼FB」<b class="o">こそが、スキルを上げる</b>最大のエンジンになる</p>
+  <div class="money">
+    <div class="ic">💰</div>
+    <div class="tx">月謝を払うだけのスクールじゃない。実案件を動かすから<b>給料も入る</b>。<br>＝ 学びながら、むしろ稼げる <b>“最強の仕組み”</b></div>
   </div>
 
   <div class="pager">© 2026 鬼フィードバック <i></i> 1</div>
-
 </div>
+
+<!-- ============ SLIDE 2 ============ -->
+<div class="slide">
+  <div class="titlebar">
+    <div class="accent"></div>
+    <div class="title"><em>“操作”を覚える</em>スクールでは、終わらない</div>
+    <div class="brand"><span class="b1"><span class="knot"></span>鬼フィードバック</span></div>
+  </div>
+
+  <div class="lead">他スクールとの決定的な違い ── 「なぜ」まで学べる</div>
+
+  <div class="vs">
+    <div class="pane no">
+      <div class="cap"><span class="mark">×</span>誰でもできること</div>
+      <h3>“3日で編集マスター”系で<br>身につくのは、ここまで</h3>
+      <ul>
+        <li>カットのやり方</li>
+        <li>テロップの入れ方</li>
+        <li>エフェクトの操作方法</li>
+      </ul>
+      <div class="sub">＝ ツールの操作は、正直 誰でも覚えられる</div>
+    </div>
+
+    <div class="pane yes">
+      <div class="cap"><span class="mark">○</span>鬼フィードバックで学べること</div>
+      <h3>プロが本気で添削するから、<br>“判断の理由”まで身につく</h3>
+      <ul>
+        <li>この動きを入れるのか</li>
+        <li>構成上、このシーンが必要なのか</li>
+        <li>この色味なのか</li>
+        <li>このフォントを使うのか</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="concl">
+    <span class="seg">本物の<em>制作スキル</em></span>
+    <span class="ar">→</span>
+    <span class="seg">それを<em>ディレクションする力</em></span>
+    <span class="ar">→</span>
+    <span class="goal">まで身につく</span>
+  </div>
+
+  <div class="pager">© 2026 鬼フィードバック <i></i> 2</div>
+</div>
+
 </body>
 </html>
