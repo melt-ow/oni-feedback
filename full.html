@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鬼フィードバック｜編集からディレクターへ</title>
+<style>
+  :root{
+    --bg:#0d0c0f;
+    --bg2:#141217;
+    --card:#1a181e;
+    --card2:#211e26;
+    --line:#322d3a;
+    --oni:#e0263a;       /* 鬼 = 赤 */
+    --oni-soft:#ff4d5e;
+    --hotoke:#36c2a6;    /* 仏 = 緑 */
+    --gold:#e8b84b;
+    --txt:#f3f0f5;
+    --sub:#a59fb0;
+    --faint:#6f6878;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    background:var(--bg);
+    color:var(--txt);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:96px 22px 80px;
+    text-align:center;
+    background:
+      radial-gradient(900px 420px at 50% -10%, rgba(224,38,58,.22), transparent 60%),
+      linear-gradient(180deg,#0d0c0f, #141217);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero .kanji{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    font-size:46vw;font-weight:900;color:rgba(224,38,58,.05);
+    line-height:1;pointer-events:none;user-select:none;z-index:0;
+  }
+  .hero > *{position:relative;z-index:1}
+  .eyebrow{
+    display:inline-block;letter-spacing:.32em;font-size:12px;color:var(--oni-soft);
+    border:1px solid rgba(224,38,58,.4);border-radius:99px;padding:6px 16px;margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(40px,9vw,86px);font-weight:900;letter-spacing:.04em;
+    background:linear-gradient(180deg,#fff,#ffb3bb);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:18px;
+  }
+  .hero .sub{font-size:clamp(15px,3.5vw,20px);color:var(--sub);font-weight:500}
+  .hero .tag{margin-top:34px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .hero .tag span{
+    font-size:13px;color:var(--txt);background:var(--card2);
+    border:1px solid var(--line);padding:8px 16px;border-radius:99px;
+  }
+
+  /* ===== SECTION ===== */
+  section{padding:74px 0 8px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+  .sec-num{
+    font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--bg);
+    background:var(--gold);border-radius:7px;padding:5px 11px;flex:none;
+  }
+  .sec-head h2{font-size:clamp(24px,5vw,34px);font-weight:800;letter-spacing:.02em}
+  .sec-head .en{display:block;font-size:12px;color:var(--faint);letter-spacing:.2em;font-weight:600;margin-top:3px}
+
+  /* ===== 約束 (creed) ===== */
+  .creed{
+    background:linear-gradient(160deg,#1f1218,#171318);
+    border:1px solid rgba(224,38,58,.35);
+    border-radius:20px;padding:42px 38px;margin-bottom:30px;position:relative;
+  }
+  .creed::before{
+    content:"鬼";position:absolute;top:18px;right:28px;font-size:90px;font-weight:900;
+    color:rgba(224,38,58,.12);line-height:1;
+  }
+  .creed h3{font-size:20px;color:var(--oni-soft);margin-bottom:18px;letter-spacing:.05em}
+  .creed p{color:#e8e2ee;margin-bottom:14px;font-size:16px}
+  .creed .punch{
+    font-size:19px;font-weight:800;color:#fff;margin-top:22px;
+    border-left:4px solid var(--oni);padding-left:16px;line-height:1.6;
+  }
+
+  /* balance pill */
+  .balance{display:flex;gap:16px;flex-wrap:wrap;margin:30px 0 8px}
+  .bal{flex:1;min-width:240px;border-radius:16px;padding:24px 26px;border:1px solid var(--line);background:var(--card)}
+  .bal.oni{border-color:rgba(224,38,58,.4)}
+  .bal.hotoke{border-color:rgba(54,194,166,.4)}
+  .bal .ic{font-size:30px;font-weight:900;margin-bottom:8px}
+  .bal.oni .ic{color:var(--oni-soft)}
+  .bal.hotoke .ic{color:var(--hotoke)}
+  .bal h4{font-size:17px;margin-bottom:6px}
+  .bal p{color:var(--sub);font-size:14px}
+
+  /* principles */
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-bottom:8px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px;transition:.2s}
+  .pcard:hover{border-color:var(--oni);transform:translateY(-2px)}
+  .pcard .n{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.1em}
+  .pcard h4{font-size:16px;margin:8px 0 8px}
+  .pcard .ex{font-size:13.5px;color:var(--sub)}
+  .pcard .ng{color:#ff8a93}.pcard .ok{color:var(--hotoke)}
+
+  /* safety / list */
+  .blocks{display:grid;gap:14px}
+  .blk{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--hotoke);border-radius:12px;padding:20px 24px}
+  .blk h4{font-size:16px;margin-bottom:6px;color:#fff}
+  .blk p{color:var(--sub);font-size:14.5px}
+  .blk.oni{border-left-color:var(--oni)}
+
+  /* ===== STAGES (staircase) ===== */
+  .stairs{position:relative;margin-top:10px}
+  .stage{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:26px 28px;margin-bottom:16px;position:relative;overflow:hidden;
+  }
+  .stage::after{
+    content:attr(data-st);position:absolute;right:-6px;bottom:-20px;
+    font-size:120px;font-weight:900;color:rgba(255,255,255,.025);line-height:1;
+  }
+  .stage .top{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+  .stage .badge{
+    font-size:12px;font-weight:800;letter-spacing:.08em;padding:6px 12px;border-radius:8px;
+    background:rgba(232,184,75,.14);color:var(--gold);border:1px solid rgba(232,184,75,.3);flex:none;
+  }
+  .stage .role{font-size:19px;font-weight:800}
+  .stage .goal{color:var(--oni-soft);font-size:13.5px;font-weight:700;margin-left:auto}
+  .stage ul{list-style:none;display:grid;gap:9px;position:relative;z-index:1}
+  .stage li{padding-left:22px;position:relative;color:#ddd7e2;font-size:14.5px}
+  .stage li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:2px;background:var(--line)}
+  .stage li.case::before{background:var(--hotoke)}
+  .stage li.oni::before{background:var(--oni)}
+  .stage li b{color:#fff}
+  .stage .pass{
+    margin-top:14px;font-size:13px;color:var(--gold);background:rgba(232,184,75,.07);
+    border:1px dashed rgba(232,184,75,.3);border-radius:8px;padding:9px 14px;display:inline-block;position:relative;z-index:1;
+  }
+  .stage.final{border-color:var(--oni);background:linear-gradient(160deg,#1d1218,#1a161c)}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 24px;font-size:12.5px;color:var(--sub)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+  .why{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-top:22px}
+  .why h4{color:var(--gold);font-size:15px;margin-bottom:14px;letter-spacing:.05em}
+  .why ol{margin-left:18px;display:grid;gap:9px;color:#ddd7e2;font-size:14.5px}
+
+  /* copy strip */
+  .copy{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:6px}
+  .cp{border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;background:linear-gradient(180deg,var(--card),var(--bg2));font-size:17px;font-weight:800;color:#fff}
+  .cp span{color:var(--oni-soft)}
+
+  footer{text-align:center;padding:60px 22px 50px;color:var(--faint);font-size:13px;border-top:1px solid var(--line);margin-top:70px}
+  footer b{color:var(--sub)}
+
+  @media(max-width:560px){
+    .creed{padding:30px 24px}
+    .stage{padding:22px 20px}
+    .stage .goal{margin-left:0;width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kanji">鬼</div>
+  <span class="eyebrow">NIWATAMA CREATIVE SCHOOL</span>
+  <h1>鬼フィードバック</h1>
+  <p class="sub">編集から、ディレクターへ。<br>本物の案件で稼ぎながら、プロの本気のFBで育つ。</p>
+  <div class="tag">
+    <span>🔥 ガチ案件に放り込まれる</span>
+    <span>👹 プロの鬼フィードバック</span>
+    <span>🎬 編集→ディレクターの最短ルート</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ========== C ========== -->
+  <section id="creed">
+    <div class="sec-head">
+      <span class="sec-num">PART C</span>
+      <h2>理念とルール<span class="en">SAFE, BUT BRUTAL — 鬼FBだけど安全</span></h2>
+    </div>
+
+    <div class="creed">
+      <h3>鬼フィードバックの約束</h3>
+      <p>私たちは、あなたの<b>作品</b>には一切の手加減をしません。<br>
+      同時に、あなたの<b>人格</b>には決して手を出しません。</p>
+      <p>叩くのは、常に「画面の中」だけ。<br>
+      「お前はダメだ」とは言わない。「この編集はまだダメだ」としか言わない。<br>
+      この線を、私たちは絶対に越えません。</p>
+      <p class="punch">鬼であるのは、あなたを信じているから。<br>伸びないと思った相手に、人は本気のダメ出しをしない。<br>鬼フィードバックは、あなたへの“期待”の証明です。</p>
+    </div>
+
+    <div class="balance">
+      <div class="bal oni">
+        <div class="ic">鬼</div>
+        <h4>作品には、鬼</h4>
+        <p>納期・品質・意図。プロとして恥ずかしいものは絶対に通さない。手加減は失礼。</p>
+      </div>
+      <div class="bal hotoke">
+        <div class="ic">仏</div>
+        <h4>人には、仏</h4>
+        <p>人格・容姿・努力量・過去には一切触れない。撃つのは作品だけ。</p>
+      </div>
+    </div>
+
+    <h3 style="margin:42px 0 18px;font-size:18px;color:var(--sub)">フィードバック5原則 <span style="color:var(--faint);font-size:13px">— FBする側の行動規範</span></h3>
+    <div class="grid">
+      <div class="pcard"><div class="n">01</div><h4>作品を撃て、人を撃つな</h4><p class="ex"><span class="ng">✕「センスない」</span><br><span class="ok">○「この尺は3秒長い。理由は──」</span></p></div>
+      <div class="pcard"><div class="n">02</div><h4>必ず“次の一手”をセットで</h4><p class="ex">ダメ出しだけで終わらせない。「どう直すか」を必ず添える。</p></div>
+      <div class="pcard"><div class="n">03</div><h4>事実→評価→改善の順</h4><p class="ex">主観の前に、まず画面で何が起きているかの事実から話す。</p></div>
+      <div class="pcard"><div class="n">04</div><h4>公開処刑をしない</h4><p class="ex">厳しいFBは個別の場で。みんなの前で晒さない。</p></div>
+      <div class="pcard"><div class="n">05</div><h4>人格・容姿・過去・努力量に触れない</h4><p class="ex">「やる気ある?」もNGワード。撃つのは作品のみ。</p></div>
+    </div>
+
+    <h3 style="margin:42px 0 18px;font-size:18px;color:var(--sub)">受講生を守るセーフティネット <span style="color:var(--faint);font-size:13px">— 鬼を名乗るほど、安全を明示する</span></h3>
+    <div class="blocks">
+      <div class="blk"><h4>① レッドカード制度</h4><p>「人格否定された」と感じたら運営へ直接申告できる窓口。生徒だけでなく<b>メンター側も評価される</b>。</p></div>
+      <div class="blk"><h4>② FBの目的に事前同意</h4><p>「ここでは厳しいFBが来る。それは成長のためのルールに則ったもの」を受講前に同意。期待値のズレ＝クレームを潰す。</p></div>
+      <div class="blk"><h4>③ クールダウンの保証</h4><p>厳しいFBの後は、必ず「良かった点」を1つ以上返す。ダメ出しと承認をセットで運用。</p></div>
+      <div class="blk"><h4>④ 逃げ場の用意</h4><p>「今日はメンタル無理」と言える文化。鬼だが、休んでいい。</p></div>
+    </div>
+
+    <h3 style="margin:42px 0 18px;font-size:18px;color:var(--sub)">受講生の心構え <span style="color:var(--faint);font-size:13px">— 鬼を受け取る作法</span></h3>
+    <div class="blocks">
+      <div class="blk oni"><p style="color:#ddd7e2">① FBは作品への評価であって、人格への評価ではないと受け取る</p></div>
+      <div class="blk oni"><p style="color:#ddd7e2">② 言い訳の前に、まず直して持ってくる</p></div>
+      <div class="blk oni"><p style="color:#ddd7e2">③ なぜダメか分からなければ、黙って傷つかず必ず質問する</p></div>
+      <div class="blk oni"><p style="color:#ddd7e2">④ 他人へのFBにも本気で参加する（受けるだけでなく、与える側も経験する）</p></div>
+    </div>
+  </section>
+
+  <!-- ========== D ========== -->
+  <section id="curriculum">
+    <div class="sec-head">
+      <span class="sec-num">PART D</span>
+      <h2>カリキュラム<span class="en">THE STAIRCASE — 編集からディレクターへの階段</span></h2>
+    </div>
+
+    <p style="color:var(--sub);margin-bottom:22px">
+      ディレクターとは「自分で手を動かせる範囲を、ジャッジし指揮できる人」。<br>
+      だから <b style="color:#fff">クラフトを体に入れる → 判断軸を持つ → 人と全体を動かす</b> の順で階段を上げる。
+      各段に<b style="color:var(--hotoke)">実案件</b>と<b style="color:var(--oni-soft)">鬼FB</b>を必ず噛ませるのが、にわたまの再現性のない強み。
+    </p>
+
+    <div class="legend">
+      <span><i class="dot" style="background:var(--line)"></i>学ぶ内容</span>
+      <span><i class="dot" style="background:var(--hotoke)"></i>実案件</span>
+      <span><i class="dot" style="background:var(--oni)"></i>鬼FBの焦点</span>
+    </div>
+
+    <div class="stairs">
+
+      <div class="stage" data-st="01">
+        <div class="top"><span class="badge">STAGE 1</span><span class="role">編集者｜手を動かす</span><span class="goal">GOAL：1本を最後まで完成させられる</span></div>
+        <ul>
+          <li>基礎オペレーション（カット／テロップ／音／構成の型）</li>
+          <li>「上手い」より<b>「最後まで終わらせる」</b>を徹底。未完成を出さない癖付け</li>
+          <li class="case">にわたまの軽めの実案件を“写経”的に担当</li>
+          <li class="oni">締切・納品形式・基本品質（プロとして恥ずかしくない最低ライン）</li>
+        </ul>
+        <div class="pass">合格条件：FBを反映して<b>リテイクを完遂</b>できる（一発OKではなく直し切る力）</div>
+      </div>
+
+      <div class="stage" data-st="02">
+        <div class="top"><span class="badge">STAGE 2</span><span class="role">編集者＋｜意図を持つ</span><span class="goal">GOAL：なぜこの編集か全部説明できる</span></div>
+        <ul>
+          <li>視聴維持・離脱の考え方／ターゲット設計</li>
+          <li>「なんとなく」を禁止。<b>全カットに理由</b>を持つ</li>
+          <li class="case">数字の出る案件を担当し、結果を振り返る</li>
+          <li class="oni">「で、なぜここをこう切った?」への即答力</li>
+        </ul>
+        <div class="pass">合格条件：自分の編集を<b>意図ベースでプレゼン</b>できる</div>
+      </div>
+
+      <div class="stage" data-st="03">
+        <div class="top"><span class="badge">STAGE 3</span><span class="role">リードエディター｜品質を判断する</span><span class="goal">GOAL：他人の作品を鬼FBできる側になる</span></div>
+        <ul>
+          <li>評価軸の言語化（FB5原則を自分が使えるか）</li>
+          <li>後輩のSTAGE1作品を<b>チェック・FBする側</b>を経験</li>
+          <li class="case">自分の編集＋他メンバーの一次チェック</li>
+          <li class="oni">FBの質（人を撃たず作品を撃てているか）をメタFBされる</li>
+        </ul>
+        <div class="pass">分岐点：「作るのが好き」か「指揮したい」かの<b>適性が見える</b></div>
+      </div>
+
+      <div class="stage" data-st="04">
+        <div class="top"><span class="badge">STAGE 4</span><span class="role">進行ディレクター｜案件を回す</span><span class="goal">GOAL：クライアント・納期・品質を持つ</span></div>
+        <ul>
+          <li>要件定義／スケジュール／クライアント対応</li>
+          <li>「自分が作る」から<b>「自分が責任を持つ」</b>へ</li>
+          <li class="case">実案件を進行担当として1本持つ（プロが最終保証として後ろに立つ）</li>
+          <li class="oni">判断・段取り・クライアント対応＝編集の上手さではなく<b>マネジメント</b></li>
+        </ul>
+        <div class="pass">合格条件：トラブル込みで<b>案件を着地</b>させた経験</div>
+      </div>
+
+      <div class="stage final" data-st="05">
+        <div class="top"><span class="badge" style="background:rgba(224,38,58,.18);color:var(--oni-soft);border-color:rgba(224,38,58,.4)">STAGE 5</span><span class="role">ディレクター｜人を動かす</span><span class="goal">GOAL：自分の手を超えた成果を出す</span></div>
+        <ul>
+          <li>複数編集者へのディレクション／FBの設計</li>
+          <li>案件全体のクオリティ責任を負う</li>
+          <li class="case">STAGE1〜2の受講生を<b>部下として率いる</b>（＝スクールが自己増殖する構造）</li>
+          <li class="oni">チームの成果・育成・再現性</li>
+        </ul>
+        <div class="pass" style="color:var(--oni-soft);border-color:rgba(224,38,58,.4);background:rgba(224,38,58,.08)">卒業＝<b>にわたまの案件を任される／独立できる</b></div>
+      </div>
+
+    </div>
+
+    <div class="why">
+      <h4>◆ この設計の“うまい”ところ（マーケ視点）</h4>
+      <ol>
+        <li>STAGE3〜5の受講生がSTAGE1〜2を教える → 鬼FBの労働集約問題が自己解決し、コストが下がる</li>
+        <li>各段に必ず実案件が入る → 「稼ぎながら」が嘘にならない</li>
+        <li>適性の分岐（作る人／率いる人）を構造に組み込む → 「全員ディレクター詐欺」を回避</li>
+        <li>出口が明確（案件を任される or 独立）→ LPで一番強い殺し文句になる</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- copy -->
+  <section>
+    <div class="sec-head"><span class="sec-num">COPY</span><h2>外に出す言葉<span class="en">TAGLINES</span></h2></div>
+    <div class="copy">
+      <div class="cp">優しいだけのスクールでは、<span>プロになれない。</span></div>
+      <div class="cp">作品には<span>鬼</span>、人には<span>仏</span>。</div>
+      <div class="cp">ここのダメ出しは、<span>全部あなたへの期待です。</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <b>鬼フィードバック</b> ｜ NIWATAMA Creative School<br>
+  編集から、ディレクターへ。本物の案件で稼ぎながら育つ育成スクール。<br>
+  <span style="color:var(--faint)">— Draft for review / 2026 —</span>
+</footer>
+
+</body>
+</html>
